@@ -66,6 +66,7 @@
         margin: 0;
       }
 
+      /* Sealed envelope gate (a tap on the seal is what lets phones play music) */
       #gate {
         position: fixed;
         inset: 0;
@@ -311,6 +312,7 @@
         }
       }
 
+      /* ---------- Background garden ---------- */
       #drift {
         position: fixed;
         inset: 0;
@@ -353,6 +355,7 @@
         }
       }
 
+      /* ---------- Idol faces raining down ---------- */
       #rain {
         position: fixed;
         inset: 0;
@@ -388,13 +391,13 @@
           opacity: 0;
         }
         8% {
-          opacity: 0.95;
+          opacity: 1;
         }
         50% {
           transform: translate3d(var(--dx), 55vh, 0) rotate(8deg);
         }
         92% {
-          opacity: 0.95;
+          opacity: 1;
         }
         100% {
           transform: translate3d(calc(var(--dx) * -0.6), 120vh, 0) rotate(-8deg);
@@ -409,7 +412,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 2rem 1rem;
+        padding: 3.2rem 1rem 2.4rem;
       }
       .letter {
         width: min(100%, 38rem);
@@ -455,6 +458,101 @@
         border-radius: 0.9rem;
         rotate: -1.2deg;
       }
+      /* ---------- Yellow ribbon on the letter box ---------- */
+      .letter {
+        position: relative;
+        /* your image behind the text: change overlay.png to your file name; raise .75 (up to 1) to fade the image more */
+        background:
+          linear-gradient(rgba(255, 251, 224, 0.75), rgba(255, 251, 224, 0.75)),
+          url("overlay.png") center top/100% auto repeat-y,
+          var(--card);
+      }
+      .letter::before,
+      .letter::after {
+        content: "";
+        position: absolute;
+        left: -0.7rem;
+        right: -0.7rem;
+        height: 1.8rem;
+        z-index: 1;
+        pointer-events: none;
+        background: linear-gradient(#ffe680, #ffd43b 45%, #f2b705);
+        border-top: 2px solid #c98a00;
+        border-bottom: 2px solid #c98a00;
+        border-radius: 4px;
+        box-shadow: 0 3px 0 rgba(120, 70, 0, 0.18);
+      }
+      .letter::before {
+        top: -0.9rem;
+      }
+      .letter::after {
+        bottom: -0.9rem;
+      }
+      .ribbon-bow {
+        position: absolute;
+        left: 50%;
+        top: -1.9rem;
+        width: 6.4rem;
+        transform: translateX(-50%);
+        z-index: 2;
+        pointer-events: none;
+        filter: drop-shadow(0 3px 0 rgba(120, 70, 0, 0.2));
+      }
+      .ribbon-bow svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+      }
+      /* ---------- Stickers attached to the letter box edges ---------- */
+      :root {
+        --sw: clamp(3rem, 10vw, 5.2rem);
+      }
+      main {
+        padding-left: calc(var(--sw) / 2 + 0.5rem);
+        padding-right: calc(var(--sw) / 2 + 0.5rem);
+      }
+      .letter {
+        padding-left: max(
+          clamp(1.4rem, 5vw, 2.6rem),
+          calc(var(--sw) / 2 + 0.8rem)
+        );
+        padding-right: max(
+          clamp(1.4rem, 5vw, 2.6rem),
+          calc(var(--sw) / 2 + 0.8rem)
+        );
+      }
+      .sticker {
+        position: absolute;
+        z-index: 3;
+        width: var(--sw);
+        height: auto;
+        opacity: 1;
+        pointer-events: none;
+        filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff)
+          drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)
+          drop-shadow(0 4px 3px rgba(0, 0, 0, 0.28));
+      }
+      .sticker.s1 {
+        top: 11%;
+        left: calc(var(--sw) / -2);
+        rotate: -10deg;
+      }
+      .sticker.s2 {
+        top: 35%;
+        right: calc(var(--sw) / -2);
+        rotate: 8deg;
+      }
+      .sticker.s3 {
+        top: 59%;
+        left: calc(var(--sw) / -2);
+        rotate: 7deg;
+      }
+      .sticker.s4 {
+        top: 83%;
+        right: calc(var(--sw) / -2);
+        rotate: -9deg;
+      }
       @keyframes soft {
         from {
           opacity: 0;
@@ -466,6 +564,7 @@
         }
       }
 
+      /* ASCII bouquet */
       #bouquet {
         display: block;
         height: auto;
@@ -523,6 +622,66 @@
 
     <main>
       <article class="letter">
+        <div class="ribbon-bow" aria-hidden="true">
+          <svg viewBox="0 0 120 76" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M56 40 L40 70 L52 64 L58 74 L64 44 Z"
+              fill="#F2B705"
+              stroke="#C98A00"
+              stroke-width="3"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M64 40 L80 70 L68 64 L62 74 L56 44 Z"
+              fill="#F2B705"
+              stroke="#C98A00"
+              stroke-width="3"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M60 34 C40 6 6 8 8 30 C10 50 40 46 60 34 Z"
+              fill="#FFD43B"
+              stroke="#C98A00"
+              stroke-width="3"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M60 34 C80 6 114 8 112 30 C110 50 80 46 60 34 Z"
+              fill="#FFD43B"
+              stroke="#C98A00"
+              stroke-width="3"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M54 31 C42 19 26 18 19 27"
+              fill="none"
+              stroke="#FFEFA0"
+              stroke-width="3.5"
+              stroke-linecap="round"
+            />
+            <path
+              d="M66 31 C78 19 94 18 101 27"
+              fill="none"
+              stroke="#FFEFA0"
+              stroke-width="3.5"
+              stroke-linecap="round"
+            />
+            <rect
+              x="50"
+              y="26"
+              width="20"
+              height="18"
+              rx="6"
+              fill="#FFC107"
+              stroke="#C98A00"
+              stroke-width="3"
+            />
+          </svg>
+        </div>
+        <img class="sticker s1" src="0.png" alt="" onerror="this.remove()" />
+        <img class="sticker s2" src="9.png" alt="" onerror="this.remove()" />
+        <img class="sticker s3" src="8.png" alt="" onerror="this.remove()" />
+        <img class="sticker s4" src="7.png" alt="" onerror="this.remove()" />
         <p>Hey Cristelle!</p>
         <p>
           I know that you are confused about what this is about, and I apologize
@@ -640,6 +799,8 @@
         var bgm = document.getElementById("bgm");
         var muted = false;
 
+        // Playlist: songs play in order, then it starts over from the first one.
+        // To add a song, put the file next to index.html and add its name to this list.
         var TRACKS = [
           "wave to earth - love. (Clean Inst.).mp3",
           "Wave to earth - light (instrumental).mp3",
@@ -656,9 +817,11 @@
           nextTrack();
         });
         bgm.addEventListener("error", function () {
+          // skip a missing or misnamed file
           if (++fails < TRACKS.length) nextTrack();
         });
 
+        // Drifting petals / flowers
         var drift = document.getElementById("drift");
         var kinds = ["🌸", "🌼", "🌷", "🌻", "🌺", "💮", "🌸", "🌼"];
         for (var i = 0; i < 16; i++) {
@@ -682,12 +845,13 @@
           drift.appendChild(s);
         }
 
+        // Idol faces raining down: put the 5 photos next to this file and list their names here
         var FACES = ["1.png", "2.png", "3.png", "4.png", "5.png"];
         var rain = document.createElement("div");
         rain.id = "rain";
         rain.setAttribute("aria-hidden", "true");
         document.body.appendChild(rain);
-        for (var f = 0; f < 10; f++) {
+        for (var f = 0; f < 5; f++) {
           var wrap = document.createElement("div");
           wrap.className = "face";
           var img = document.createElement("img");
@@ -699,11 +863,11 @@
           wrap.appendChild(img);
           wrap.style.setProperty(
             "--l",
-            ((f / 10) * 90 + Math.random() * 6).toFixed(1) + "%",
+            ((f / 5) * 88 + 3 + Math.random() * 5).toFixed(1) + "%",
           );
           wrap.style.setProperty(
             "--w",
-            (3.4 + Math.random() * 1.6).toFixed(2) + "rem",
+            (4.6 + Math.random() * 1.6).toFixed(2) + "rem",
           );
           wrap.style.setProperty(
             "--dur",
@@ -711,7 +875,7 @@
           );
           wrap.style.setProperty(
             "--delay",
-            (6 + f * 1.2 + Math.random()).toFixed(1) + "s",
+            (6 + f * 2.6 + Math.random()).toFixed(1) + "s",
           );
           wrap.style.setProperty(
             "--dx",
@@ -719,6 +883,7 @@
           );
           rain.appendChild(wrap);
         }
+        /* ---------- ASCII bouquet (ported from bouquet.py) ---------- */
         (function () {
           var W = 72,
             H = 28,
