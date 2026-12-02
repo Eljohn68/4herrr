@@ -6,7 +6,6 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#ffee8c" />
     <title>New Video of CORTIS watch now!</title>
     <meta name="description" content="Watch now!" />
     <meta property="og:type" content="website" />
@@ -67,7 +66,6 @@
         margin: 0;
       }
 
-      /* Sealed envelope gate (a tap on the seal is what lets phones play music) */
       #gate {
         position: fixed;
         inset: 0;
@@ -313,7 +311,6 @@
         }
       }
 
-      /* ---------- Background garden ---------- */
       #drift {
         position: fixed;
         inset: 0;
@@ -356,7 +353,6 @@
         }
       }
 
-      /* ---------- Idol faces raining down ---------- */
       #rain {
         position: fixed;
         inset: 0;
@@ -459,10 +455,8 @@
         border-radius: 0.9rem;
         rotate: -1.2deg;
       }
-      /* ---------- Yellow ribbon on the letter box ---------- */
       .letter {
         position: relative;
-        /* your image behind the text: change overlay.png to your file name; raise .75 (up to 1) to fade the image more */
         background:
           linear-gradient(rgba(255, 251, 224, 0.75), rgba(255, 251, 224, 0.75)),
           url("overlay.png") center top/100% auto repeat-y,
@@ -505,7 +499,6 @@
         height: auto;
         overflow: visible;
       }
-      /* ---------- Stickers attached to the letter box edges ---------- */
       :root {
         --sw: clamp(3rem, 10vw, 5.2rem);
       }
@@ -565,7 +558,6 @@
         }
       }
 
-      /* ASCII bouquet */
       #bouquet {
         display: block;
         height: auto;
@@ -619,7 +611,6 @@
       <canvas id="bouquet" width="720" height="560"></canvas>
     </div>
 
-    <!-- Falling petals -->
     <div id="drift" aria-hidden="true"></div>
 
     <main>
@@ -799,6 +790,8 @@
     <script>
       (function () {
         var bgm = document.getElementById("bgm");
+        var muted = false;
+
         var TRACKS = [
           "wave to earth - love. (Clean Inst.).mp3",
           "Wave to earth - light (instrumental).mp3",
@@ -819,19 +812,6 @@
           if (++fails < TRACKS.length) nextTrack();
         });
 
-        function type(el, text, speed) {
-          speed = speed || 45;
-          el.textContent = "";
-          var i = 0;
-          (function t() {
-            if (i < text.length) {
-              el.textContent += text[i++];
-              setTimeout(t, speed);
-            }
-          })();
-        }
-
-        // Drifting petals / flowers
         var drift = document.getElementById("drift");
         var kinds = ["🌸", "🌼", "🌷", "🌻", "🌺", "💮", "🌸", "🌼"];
         for (var i = 0; i < 16; i++) {
@@ -855,7 +835,6 @@
           drift.appendChild(s);
         }
 
-        // Idol faces raining down: put the 5 photos next to this file and list their names here
         var FACES = ["1.png", "2.png", "3.png", "4.png", "5.png"];
         var rain = document.createElement("div");
         rain.id = "rain";
@@ -893,7 +872,6 @@
           );
           rain.appendChild(wrap);
         }
-        /* ---------- ASCII bouquet (ported from bouquet.py) ---------- */
         (function () {
           var W = 72,
             H = 28,
@@ -1444,8 +1422,6 @@
             document.body.classList.add("go");
             if (window.startBouquet) window.startBouquet();
             setTimeout(function () {
-              var first = document.querySelector(".letter p");
-              if (first) type(first, "Hey Cristelle!", 80);
               var ps = document.querySelectorAll(".letter p");
               if (!("IntersectionObserver" in window)) {
                 ps.forEach(function (p) {
@@ -1472,7 +1448,7 @@
         });
 
         document.addEventListener("visibilitychange", function () {
-          if (bgm.muted) return;
+          if (muted) return;
           if (document.hidden) {
             bgm.pause();
           } else {
@@ -1481,7 +1457,6 @@
         });
       })();
     </script>
-    <!-- Paste everything below right before </body> in index.html, after your own </script>. -->
     <script>
       (function () {
         var css = `
@@ -1503,8 +1478,6 @@ body{background-color:var(--bg);background-image:radial-gradient(circle at 12% 1
 .letter{background:radial-gradient(circle,rgba(255,111,165,.22) 1.3px,transparent 1.7px) 0 0/24px 24px,linear-gradient(rgba(255,251,224,.75),rgba(255,251,224,.75)),url("overlay.png") center top/100% auto repeat-y,var(--card);outline:2.5px dashed rgba(255,111,165,.6);outline-offset:-12px}
 .letter p:first-of-type{font:700 clamp(2.1rem,9vw,2.9rem)/1.1 "Caveat","Segoe Script",cursive;color:var(--pink-d);text-align:center;margin:.5rem 0 1.2rem}
 .letter p:first-of-type:after{content:" \u{1F49B}"}
-.letter mark{color:inherit;padding:0 .1em;background:linear-gradient(transparent 55%,rgba(255,111,165,.38) 55%) no-repeat 0 0/0 100%;transition:background-size 1.4s .7s ease}
-.letter p.show mark{background-size:100% 100%}
 @keyframes floaty{50%{translate:0 -7px}}
 .sticker{animation:floaty 3.8s ease-in-out infinite}
 .sticker.s2{animation-delay:-.9s}.sticker.s3{animation-delay:-1.8s}.sticker.s4{animation-delay:-2.7s}
@@ -1512,16 +1485,10 @@ body{background-color:var(--bg);background-image:radial-gradient(circle at 12% 1
 .bigheart{all:unset;display:block;margin:0 auto .2rem;cursor:pointer;font-size:3.4rem;line-height:1;color:var(--pink-d);animation:beat 1.6s ease-in-out infinite;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 3px 0 rgba(217,61,124,.25))}
 .again{all:unset;display:inline-block;margin-top:.8rem;padding:.45rem 1.1rem;cursor:pointer;font:700 1.35rem "Caveat",cursive;color:#fff;background:var(--pink);border:3px solid #fff;border-radius:2rem;box-shadow:0 4px 0 var(--pink-d)}
 .again:active{transform:translateY(3px);box-shadow:0 1px 0 var(--pink-d)}
-.bigheart:focus-visible,.again:focus-visible,#mute:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-#bar{position:fixed;left:0;right:0;top:0;height:7px;z-index:20;background:rgba(255,255,255,.55)}
-#bar i{display:block;height:100%;width:0;position:relative;background:linear-gradient(90deg,#ffd43b,#ff6fa5);border-radius:0 6px 6px 0}
-#bar i:after{content:"\u2665";position:absolute;right:-.55rem;top:-.4rem;font-size:.95rem;line-height:1;color:var(--pink-d)}
-#mute{position:fixed;right:calc(.9rem + env(safe-area-inset-right,0px));bottom:calc(.9rem + env(safe-area-inset-bottom,0px));z-index:20;width:3rem;height:3rem;padding:0;border-radius:50%;border:3px solid #fff;background:var(--pink);font-size:1.3rem;line-height:1;cursor:pointer;box-shadow:0 4px 0 var(--pink-d)}
-#mute.off{background:#d8c4cd;box-shadow:0 4px 0 #a98b99}
-body:not(.go) #bar,body:not(.go) #mute{display:none}
+.bigheart:focus-visible,.again:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .tap{position:fixed;z-index:30;pointer-events:none;font-size:1.1rem;line-height:1;color:var(--pink-d);animation:fly 1.1s ease-out forwards}
 @keyframes overlay2{0%,75%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
-#flowers.replaying{animation:overlay2 8s forwards}
+#flowers.again{animation:overlay2 8s forwards}
 @media (prefers-reduced-motion:reduce){.sticker,.bigheart,#gate:before,#gate:after{animation:none}}
 `;
         var st = document.createElement("style");
@@ -1532,54 +1499,16 @@ body:not(.go) #bar,body:not(.go) #mute{display:none}
           cv = document.getElementById("bouquet"),
           body = document.body;
 
-        /* pretty little window around the ASCII bouquet */
         if (cv) {
           var w = document.createElement("div");
           w.className = "win";
           w.innerHTML =
-            '<div class="bar"><i></i><i></i><i></i><b>bouquet.py \u2661 for Cristelle</b></div>';
+            '<div class="bar"><i></i><i></i><i></i><b>bouquet.py \u2661 </b></div>';
           cv.parentNode.insertBefore(w, cv);
           w.appendChild(cv);
         }
 
-        /* highlighter-pen swipe on a few lines of the letter (text itself is untouched) */
-        function mark(phrase) {
-          var re = new RegExp(
-            phrase
-              .split(" ")
-              .map(function (x) {
-                return x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-              })
-              .join("\\s+"),
-          );
-          var tw = document.createTreeWalker(L, NodeFilter.SHOW_TEXT),
-            n,
-            m;
-          while ((n = tw.nextNode())) {
-            m = re.exec(n.nodeValue);
-            if (m) {
-              var mid = n.splitText(m.index),
-                mk = document.createElement("mark");
-              mid.splitText(m[0].length);
-              mid.parentNode.insertBefore(mk, mid);
-              mk.appendChild(mid);
-              return;
-            }
-          }
-        }
         if (L) {
-          [
-            "there is something special i want to say to you",
-            "You really are unique.",
-            "you are the one that I do like Cristelle",
-            "you changed me Cristelle",
-            "spent 5 hours making that same thing just to impress you",
-            "I am always willing to help you.",
-          ].forEach(function (p) {
-            mark(p);
-          });
-
-          /* sweet ending: thank-you note, a heart to tap, and the bouquet again */
           L.insertAdjacentHTML(
             "beforeend",
             '<p class="note">thank you for reading until the end \u{1F49B}</p>' +
@@ -1587,21 +1516,6 @@ body:not(.go) #bar,body:not(.go) #mute{display:none}
           );
         }
 
-        /* heart progress bar + music button */
-        body.insertAdjacentHTML(
-          "beforeend",
-          '<button id="mute" type="button" aria-label="Turn the music on or off">\u{1F3B5}</button>',
-        );
-        var mute = document.getElementById("mute"),
-          bgm = document.getElementById("bgm");
-        mute.addEventListener("click", function () {
-          if (!bgm) return;
-          bgm.muted = !bgm.muted;
-          mute.classList.toggle("off", bgm.muted);
-          mute.textContent = bgm.muted ? "\u{1F507}" : "\u{1F3B5}";
-        });
-
-        /* tiny hearts and sparkles wherever she taps */
         function burst(x, y, n, big) {
           for (var i = 0; i < n; i++) {
             var s = document.createElement("span"),
@@ -1626,147 +1540,27 @@ body:not(.go) #bar,body:not(.go) #mute{display:none}
             burst(e.clientX, e.clientY, 5, false);
         });
 
-        var bh = document.getElementById("bigheart");
+        var bh = document.getElementById("bigheart"),
+          ag = document.getElementById("again"),
+          fl = document.getElementById("flowers"),
+          busy = false;
         if (bh)
           bh.addEventListener("click", function () {
             var r = bh.getBoundingClientRect();
             burst(r.left + r.width / 2, r.top + r.height / 2, 16, true);
           });
-
-        /* exposed so the last script block can reuse the burst */
-        window.__burst = burst;
-      })();
-    </script>
-    <script>
-      (function () {
-        var L = document.querySelector(".letter");
-        if (!L) return;
-        var css = `
-.letter p:first-of-type{padding-bottom:.9rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 8'%3E%3Cpath d='M2 4 Q9 0 16 4 T30 4 T44 4 T58 4' fill='none' stroke='%23ff6fa5' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") center bottom/6.5rem .9rem no-repeat}
-.letter .orn{text-align:center;color:var(--pink);letter-spacing:.7em;margin:-.2rem 0 1rem;font-size:1.1rem;line-height:1}
-.letter .chick{width:5.4rem;margin:.6rem auto 0;animation:bob 3.2s ease-in-out infinite}
-.chick svg{display:block;width:100%;height:auto;overflow:visible}
-.chick .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
-@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
-@media (prefers-reduced-motion:reduce){.letter .chick,.chick .eyes{animation:none}}
-.letter .ask{text-align:center;font:700 1.9rem/1.15 "Caveat","Segoe Script",cursive;color:var(--pink-d);margin:1.4rem 0 .2rem}
-.letter .choices{text-align:center;margin:0 0 .4rem;min-height:3.6rem}
-.letter .choices .again{margin:.4rem .35rem 0;transition:transform .25s ease}
-.letter .reply{text-align:center;font-size:1.05em;font-weight:700;color:var(--pink-d);margin:.6rem 0 1rem}
-`;
-        var st = document.createElement("style");
-        st.textContent = css;
-        document.head.appendChild(st);
-
-        /* flower dividers after a few of the long paragraphs */
-        var ps = L.querySelectorAll("p");
-        [6, 4, 2].forEach(function (i) {
-          if (ps[i])
-            ps[i].insertAdjacentHTML(
-              "afterend",
-              '<p class="orn" aria-hidden="true">\u273F \u2661 \u273F</p>',
-            );
-        });
-
-        /* little chick holding a heart, just before the thank-you note */
-        var nt = L.querySelector(".note");
-        if (nt)
-          nt.insertAdjacentHTML(
-            "beforebegin",
-            '<p class="chick" aria-hidden="true"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
-              '<ellipse cx="16" cy="60" rx="8" ry="12" fill="#FFC107" stroke="#C98A00" stroke-width="3" transform="rotate(20 16 60)"/>' +
-              '<ellipse cx="84" cy="60" rx="8" ry="12" fill="#FFC107" stroke="#C98A00" stroke-width="3" transform="rotate(-20 84 60)"/>' +
-              '<path d="M44 27 Q48 16 50 26 Q54 14 57 27" fill="none" stroke="#C98A00" stroke-width="3" stroke-linecap="round"/>' +
-              '<ellipse cx="50" cy="58" rx="34" ry="32" fill="#FFD43B" stroke="#C98A00" stroke-width="3"/>' +
-              '<path d="M40 90 v6 M36 96 h8 M60 90 v6 M56 96 h8" stroke="#FF9A3C" stroke-width="3" stroke-linecap="round"/>' +
-              '<ellipse cx="31" cy="62" rx="5" ry="3.5" fill="#FF9BBD" opacity=".75"/><ellipse cx="69" cy="62" rx="5" ry="3.5" fill="#FF9BBD" opacity=".75"/>' +
-              '<g class="eyes"><ellipse cx="39" cy="52" rx="3.5" ry="4.5" fill="#4A2B00"/><ellipse cx="61" cy="52" rx="3.5" ry="4.5" fill="#4A2B00"/>' +
-              '<circle cx="40.2" cy="50.4" r="1.2" fill="#fff"/><circle cx="62.2" cy="50.4" r="1.2" fill="#fff"/></g>' +
-              '<polygon points="46,58 54,58 50,65" fill="#FF9A3C" stroke="#C98A00" stroke-width="2" stroke-linejoin="round"/>' +
-              '<path d="M50 85 C36 75 40 67 46 70 C48 71 50 73 50 73 C50 73 52 71 54 70 C60 67 64 75 50 85Z" fill="#FF6FA5" stroke="#D93D7C" stroke-width="2.5" stroke-linejoin="round"/>' +
-              "</svg></p>",
-          );
-
-        /* ---------- The question: Yes / (runaway) No, then replay ---------- */
-        var end = L.querySelector(".end");
-        if (end) {
-          end.insertAdjacentHTML(
-            "afterend",
-            '<p class="ask">Can we talk about this sometime? \u{1F49B}</p>' +
-              '<p class="choices">' +
-              '<button id="yes" class="again" type="button">Yes \u{1F49B}</button>' +
-              '<button id="no" class="again" type="button" style="background:#d8c4cd;box-shadow:0 4px 0 #a98b99">No</button>' +
-              "</p>" +
-              '<p class="reply" id="reply" aria-live="polite"></p>' +
-              '<p class="end"><button class="again" id="again" type="button">replay the bouquet \u{1F33C}</button></p>',
-          );
-
-          var yes = document.getElementById("yes"),
-            no = document.getElementById("no"),
-            reply = document.getElementById("reply"),
-            again = document.getElementById("again"),
-            fl = document.getElementById("flowers"),
-            scale = 1,
-            dodges = 0,
-            MAX_DODGES = 5,
-            replayBusy = false;
-
-          function dodge(e) {
-            if (dodges >= MAX_DODGES) return;
-            e.preventDefault();
-            dodges++;
-            if (dodges >= MAX_DODGES) {
-              /* enough teasing: put it back so she can answer honestly, no pressure */
-              no.style.position = "";
-              no.style.left = "";
-              no.style.top = "";
-              no.style.zIndex = "";
-              return;
-            }
-            no.style.position = "fixed";
-            no.style.zIndex = "25";
-            no.style.left =
-              Math.max(8, Math.random() * (window.innerWidth - 100)) + "px";
-            no.style.top =
-              Math.max(8, Math.random() * (window.innerHeight - 70)) + "px";
-            scale += 0.15;
-            yes.style.transform = "scale(" + scale + ")";
-          }
-          no.addEventListener("mouseenter", dodge);
-          no.addEventListener("touchstart", dodge, { passive: false });
-
-          yes.addEventListener("click", function () {
-            var r = yes.getBoundingClientRect();
-            if (window.__burst)
-              window.__burst(
-                r.left + r.width / 2,
-                r.top + r.height / 2,
-                28,
-                true,
-              );
-            reply.textContent =
-              "Yay \u{1F49B} Thank you, Cristelle. Message me whenever you're ready.";
-            yes.style.transform = "scale(1)";
-          });
-          no.addEventListener("click", function () {
-            if (dodges < MAX_DODGES) return;
-            reply.textContent =
-              "That's okay too \u{1F49B} Thank you for reading, and no pressure at all. I'm still your friend either way.";
-          });
-
-          again.addEventListener("click", function () {
-            if (replayBusy || !window.startBouquet) return;
-            replayBusy = true;
-            fl.classList.remove("replaying");
+        if (ag)
+          ag.addEventListener("click", function () {
+            if (busy || !window.startBouquet) return;
+            busy = true;
+            fl.classList.remove("again");
             void fl.offsetWidth;
-            fl.classList.add("replaying");
+            fl.classList.add("again");
             window.startBouquet();
             setTimeout(function () {
-              fl.classList.remove("replaying");
-              replayBusy = false;
+              busy = false;
             }, 9200);
           });
-        }
       })();
     </script>
   </body>
