@@ -724,6 +724,16 @@
         <img class="sticker s2" src="9.png" alt="" onerror="this.remove()" />
         <img class="sticker s3" src="8.png" alt="" onerror="this.remove()" />
         <img class="sticker s4" src="7.png" alt="" onerror="this.remove()" />
+        <div class="washi w1" aria-hidden="true"></div>
+        <div class="washi w2" aria-hidden="true"></div>
+        <div class="washi w3" aria-hidden="true"></div>
+        <div class="washi w4" aria-hidden="true"></div>
+        <span class="doodle d1" aria-hidden="true">&#10023;</span>
+        <span class="doodle d2" aria-hidden="true">&#9825;</span>
+        <svg class="doodle d3" aria-hidden="true" viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg"><path d="M3 15 L37 3 L26 27 L19 17 Z M19 17 L37 3" fill="none" stroke="#d93d7c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M3 24 q6 -6 12 -2" fill="none" stroke="#ff6fa5" stroke-width="1.5" stroke-dasharray="2 3" stroke-linecap="round"/></svg>
+        <span class="doodle d4" aria-hidden="true">&#10047;</span>
+        <svg class="doodle d5" aria-hidden="true" viewBox="0 0 40 12" xmlns="http://www.w3.org/2000/svg"><path d="M2 6 Q7 0 12 6 T22 6 T32 6 T38 6" fill="none" stroke="#ff6fa5" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <span class="doodle d6" aria-hidden="true">&#10022;</span>
         <p>Hey Cristelle!</p>
         <p>
           I know that you are confused about what this is about, and I apologize
@@ -1644,5 +1654,169 @@ main .catlane{position:absolute;left:0;right:0;bottom:.5rem;height:4rem;z-index:
         });
       })();
     </script>
+    <style>
+      /* animated pastel background */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background: linear-gradient(
+          120deg,
+          rgba(255, 205, 225, 0.85),
+          rgba(255, 247, 191, 0.8),
+          rgba(255, 190, 220, 0.85),
+          rgba(255, 238, 140, 0.8),
+          rgba(255, 205, 225, 0.85)
+        );
+        background-size: 300% 300%;
+        animation: bgshift 18s ease-in-out infinite alternate;
+      }
+      @keyframes bgshift {
+        from {
+          background-position: 0% 50%;
+        }
+        to {
+          background-position: 100% 50%;
+        }
+      }
+
+      /* washi tape strips */
+      .washi {
+        position: absolute;
+        z-index: 2;
+        width: 4.4rem;
+        height: 1.3rem;
+        pointer-events: none;
+        opacity: 0.9;
+        filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.18));
+        clip-path: polygon(
+          0 0,
+          4% 25%,
+          0 50%,
+          4% 75%,
+          0 100%,
+          100% 100%,
+          96% 75%,
+          100% 50%,
+          96% 25%,
+          100% 0
+        );
+      }
+      .washi.w1 {
+        top: 23%;
+        left: -1.7rem;
+        rotate: -12deg;
+        background: repeating-linear-gradient(
+          45deg,
+          #ff9bbd 0 0.5rem,
+          #fff0f6 0.5rem 1rem
+        );
+      }
+      .washi.w2 {
+        top: 47%;
+        left: -1.7rem;
+        rotate: 10deg;
+        background:
+          radial-gradient(circle, #fff 22%, transparent 24%) 0 0 / 0.8rem
+            0.8rem,
+          #9be7a6;
+      }
+      .washi.w3 {
+        top: 23%;
+        right: -1.7rem;
+        rotate: 9deg;
+        background:
+          linear-gradient(90deg, rgba(255, 255, 255, 0.55) 50%, transparent 50%)
+            0 0 / 1rem 100%,
+          #ffd43b;
+      }
+      .washi.w4 {
+        top: 71%;
+        right: -1.7rem;
+        rotate: -10deg;
+        background: repeating-linear-gradient(
+          -45deg,
+          #b9a3ff 0 0.5rem,
+          #f1ecff 0.5rem 1rem
+        );
+      }
+
+      /* margin doodles */
+      .doodle {
+        position: absolute;
+        z-index: 1;
+        pointer-events: none;
+        color: var(--pink-d);
+        font-size: 1.5rem;
+        line-height: 1;
+        opacity: 0.6;
+        animation: twinkle 3.6s ease-in-out infinite;
+      }
+      svg.doodle {
+        width: 2rem;
+        height: auto;
+      }
+      .doodle.d1 {
+        top: 17%;
+        left: 0.7rem;
+        rotate: -10deg;
+      }
+      .doodle.d2 {
+        top: 53%;
+        left: 0.7rem;
+        rotate: 8deg;
+        animation-delay: -1.2s;
+      }
+      .doodle.d3 {
+        top: 17%;
+        right: 0.5rem;
+        rotate: 6deg;
+        animation-delay: -0.6s;
+      }
+      .doodle.d4 {
+        top: 65%;
+        right: 0.7rem;
+        rotate: -8deg;
+        animation-delay: -2.1s;
+      }
+      .doodle.d5 {
+        top: 29%;
+        left: 0.5rem;
+        animation-delay: -1.8s;
+      }
+      .doodle.d6 {
+        top: 90%;
+        right: 0.8rem;
+        animation-delay: -2.8s;
+      }
+      @keyframes twinkle {
+        50% {
+          opacity: 0.25;
+          scale: 0.85;
+        }
+      }
+      @media (max-width: 480px) {
+        .doodle {
+          display: none;
+        }
+        .washi {
+          width: 3.4rem;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        body::before,
+        .doodle {
+          animation: none;
+        }
+      }
+
+      /* blurred letter text */
+      .letter p:not(.chick):not(.orn) {
+        filter: blur(6px);
+        user-select: none;
+      }
+    </style>
   </body>
 </html>
