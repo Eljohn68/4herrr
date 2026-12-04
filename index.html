@@ -388,6 +388,9 @@
           0 4px 0 rgba(0, 0, 0, 0.14),
           0 8px 14px rgba(0, 0, 0, 0.16);
       }
+      .face img[src="images (3).jpg"] {
+        object-position: center bottom;
+      }
       .face.f1 {
         top: -2.6rem;
         left: calc(var(--pw) / -2.5);
@@ -412,6 +415,37 @@
         top: 59%;
         right: calc(var(--pw) / -2.5);
         rotate: 5deg;
+      }
+      .face.f6 {
+        top: 35%;
+        left: calc(var(--pw) / -2.5);
+        rotate: -5deg;
+      }
+      .face.f7 {
+        top: 11%;
+        right: calc(var(--pw) / -2.5);
+        rotate: 6deg;
+      }
+      .face.f8 {
+        top: 83%;
+        left: calc(var(--pw) / -2.5);
+        rotate: 7deg;
+      }
+      .face.f9 {
+        top: 72%;
+        left: calc(var(--pw) / -2.5);
+        rotate: -6deg;
+      }
+      .face.f10 {
+        top: 47%;
+        right: calc(var(--pw) / -2.5);
+        rotate: -5deg;
+      }
+      @media (max-width: 480px) {
+        .face.f9,
+        .face.f10 {
+          display: none;
+        }
       }
 
       main {
@@ -859,10 +893,21 @@
           drift.appendChild(s);
         }
 
-        var FACES = ["1.png", "2.png", "3.png", "4.png", "5.png"];
+        var FACES = [
+          "1.png",
+          "2.png",
+          "3.png",
+          "4.png",
+          "5.png",
+          "download (25).jpg",
+          "images (3).jpg",
+          "images (4).jpg",
+          "images (5).jpg",
+          "images (6).jpg",
+        ];
         var letterEl = document.querySelector(".letter");
         if (letterEl) {
-          for (var f = 0; f < 5; f++) {
+          for (var f = 0; f < FACES.length; f++) {
             var wrap = document.createElement("div");
             wrap.className = "face f" + (f + 1);
             var img = document.createElement("img");
